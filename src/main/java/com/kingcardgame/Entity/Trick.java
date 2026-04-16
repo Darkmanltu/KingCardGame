@@ -32,7 +32,7 @@ public class Trick {
 
         // Vieno zadimo taskai kiekvienam zaidejui (4 zaidejai)
         // is viso +240 || +120 || -40 || -240
-        @OneToOne (mappedBy = "points_id")
+        @OneToOne (mappedBy = "trick")
         private PlayerPoints player_points;
 
 

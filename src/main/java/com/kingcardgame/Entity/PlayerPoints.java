@@ -32,8 +32,8 @@ public class PlayerPoints {
     @Column
     private Integer points_4;
 
-    @ManyToOne
-    @JoinColumn(name = "points_id")
+    @OneToOne
+    @JoinColumn(name = "trick_id")
     private Trick trick;
 
 

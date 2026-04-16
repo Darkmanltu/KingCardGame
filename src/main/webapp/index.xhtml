@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>King Card Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #1a1a2e; color: #eee; }
+        h1   { color: #e94560; }
+        h2   { color: #0f3460; background:#e94560; padding:.4rem 1rem; border-radius:4px; }
+        .card { background:#16213e; padding:1.5rem; border-radius:8px; margin-bottom:2rem; }
+        table { width:100%; border-collapse:collapse; }
+        th    { background:#0f3460; padding:.6rem; text-align:left; }
+        td    { padding:.5rem; border-bottom:1px solid #0f3460; }
+        input[type=text], input[type=number] {
+            background:#0f3460; color:#eee; border:1px solid #e94560;
+            padding:.4rem; border-radius:4px; width:100%; box-sizing:border-box;
+        }
+        .btn         { padding:.5rem 1.2rem; border:none; border-radius:4px; cursor:pointer; margin:.2rem; }
+        .btn-primary { background:#e94560; color:#fff; }
+        .btn-edit    { background:#0f3460; color:#fff; }
+        .btn-danger  { background:#c0392b; color:#fff; }
+        .form-row    { margin-bottom:.8rem; }
+        label        { display:block; margin-bottom:.3rem; color:#aaa; font-size:.9rem; }
+    </style>
+</h:head>
+
+<h:body>
+    <h1>♛ King Card Game</h1>
+
+    <div class="card">
+        <h2>Players</h2>
+
+        <!-- Player Form -->
+        <h:form id="playerForm">
+            <div class="form-row">
+                <label>First Name</label>
+                <h:inputText value="#{playerBean.selectedPlayer.name}" />
+            </div>
+            <div class="form-row">
+                <label>Surname</label>
+                <h:inputText value="#{playerBean.selectedPlayer.surname}" />
+            </div>
+            <div class="form-row">
+                <label>ELO Rating</label>
+                <h:inputText value="#{playerBean.selectedPlayer.elo}" />
+            </div>
+
+            <h:commandButton value="#{playerBean.editMode ? 'Update Player' : 'Add Player'}"
+                             action="#{playerBean.save}"
+                             styleClass="btn btn-primary" />
+            <h:commandButton value="Clear"
+                             action="#{playerBean.prepareNew}"
+                             immediate="true"
+                             styleClass="btn btn-edit" />
+        </h:form>
+
+        <!-- Player Table -->
+        <h:form id="playerListForm">
+            <h:dataTable value="#{playerBean.players}" var="p"
+                         style="margin-top:1.5rem">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{p.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Name</f:facet>
+                    #{p.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Surname</f:facet>
+                    #{p.surname}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">ELO</f:facet>
+                    #{p.elo}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+                    <h:commandButton value="Edit"
+                                     action="#{playerBean.prepareEdit(p)}"
+                                     styleClass="btn btn-edit" />
+                    <h:commandButton value="Delete"
+                                     action="#{playerBean.delete(p)}"
+                                     styleClass="btn btn-danger"
+                                     onclick="return confirm('Delete this player?')" />
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </div>
+
+</h:body>
+</html>
