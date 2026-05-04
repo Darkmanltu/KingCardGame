@@ -1,0 +1,10 @@
+<datasources>
+    <datasource jndi-name="java:/KingCardGameDS" pool-name="KingCardGameDS">
+        <driver>h2</driver>
+        <connection-url>jdbc:h2:file:~/kingcardgame;AUTO_SERVER=TRUE</connection-url>
+        <security>
+            <user-name>arta</user-name>
+            <password>arta</password>
+        </security>
+    </datasource>
+</datasources>

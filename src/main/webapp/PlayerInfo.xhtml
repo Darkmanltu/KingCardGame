@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Player Info</title>
+</h:head>
+<h:body>
+
+    <h:panelGroup rendered="#{playerInfoBean.player != null}">
+
+        <h1>#{playerInfoBean.player.name} #{playerInfoBean.player.surname}</h1>
+        <p>ELO: #{playerInfoBean.player.elo}</p>
+
+        <h3>Registered Tournaments</h3>
+        <h:dataTable value="#{playerInfoBean.player.registrations}"
+                     var="reg" border="1">
+            <h:column>
+                <f:facet name="header">Tournament</f:facet>
+                <h:outputLink value="tournaments.xhtml">
+                    #{reg.tournament.name}
+                </h:outputLink>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Location</f:facet>
+                #{reg.tournament.location}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Status</f:facet>
+                #{reg.status}
+            </h:column>
+        </h:dataTable>
+
+        <h3>Matches Played</h3>
+        <h:dataTable value="#{playerInfoBean.matches}" var="m" border="1">
+            <h:column>
+                <f:facet name="header">Match ID</f:facet>
+                #{m.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Tournament</f:facet>
+                <!-- navigate to filtered matches page -->
+                <h:outputLink value="matches.xhtml">
+                    #{m.tournament.name}
+                    <f:param name="tournamentId" value="#{m.tournament.id}" />
+                </h:outputLink>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Opponents</f:facet>
+                <h:dataTable value="#{m.players}" var="p">
+                    <h:column>
+                        <!-- link to opponent's info page -->
+                        <h:outputLink value="playerInfo.xhtml">
+                            #{p.name} #{p.surname}
+                            <f:param name="playerId" value="#{p.id}" />
+                        </h:outputLink>
+                    </h:column>
+                </h:dataTable>
+            </h:column>
+        </h:dataTable>
+
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{playerInfoBean.player == null}">
+        <p>Player not found.</p>
+    </h:panelGroup>
+
+    <br/>
+    <h:outputLink value="players.xhtml">← Back to Players</h:outputLink>
+    |
+    <h:outputLink value="matches.xhtml">Go to Matches</h:outputLink>
+    |
+    <h:outputLink value="tournaments.xhtml">Go to Tournaments</h:outputLink>
+
+</h:body>
+</html>

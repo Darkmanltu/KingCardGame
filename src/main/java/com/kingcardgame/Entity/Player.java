@@ -1,7 +1,7 @@
 package com.kingcardgame.Entity;
 
-//import lombok.*;
-//import
+import java.util.ArrayList;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -39,6 +39,11 @@ public class Player {
     @Column(name = "elo")
     private Integer elo;
 
+    @ManyToMany(mappedBy = "players")
+    private List<Match> matches;
+
+    @OneToMany(mappedBy = "player", cascade = CascadeType.ALL)
+    private List<Registration> registrations = new ArrayList<>();
 
 
 

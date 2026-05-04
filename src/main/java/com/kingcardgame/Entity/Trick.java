@@ -9,7 +9,7 @@ import javax.persistence.*;
 
 import java.util.List;
 
-@Table (name = "Trick_table")
+@Table (name = "TRICK")
 @Getter
 @Setter
 @NoArgsConstructor

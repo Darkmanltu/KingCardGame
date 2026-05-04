@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Tournaments</title>
+</h:head>
+<h:body>
+    <h1>Tournaments</h1>
+
+    <h3>Add Tournament</h3>
+    <h:form>
+        <h:outputLabel value="Name: " />
+        <h:inputText value="#{tournamentBean.newTournament.name}" required="true" />
+        <br/>
+        <h:outputLabel value="Location: " />
+        <h:inputText value="#{tournamentBean.newTournament.location}" />
+        <br/>
+        <h:commandButton value="Save" action="#{tournamentBean.saveTournament}" />
+    </h:form>
+
+    <h3>Register Player to Tournament</h3>
+    <h:form>
+        <h:outputLabel value="Tournament: " />
+        <h:selectOneMenu value="#{tournamentBean.selectedTournamentId}" required="true">
+            <f:selectItems value="#{tournamentBean.tournaments}"
+                           var="t"
+                           itemValue="#{t.id}"
+                           itemLabel="#{t.name}" />
+        </h:selectOneMenu>
+        <br/>
+        <h:outputLabel value="Player: " />
+        <h:selectOneMenu value="#{tournamentBean.selectedPlayerId}" required="true">
+            <f:selectItems value="#{tournamentBean.allPlayers}"
+                           var="p"
+                           itemValue="#{p.id}"
+                           itemLabel="#{p.name} #{p.surname}" />
+        </h:selectOneMenu>
+        <br/>
+        <h:commandButton value="Register" action="#{tournamentBean.registerPlayer}" />
+    </h:form>
+
+    <h3>All Tournaments</h3>
+    <h:dataTable value="#{tournamentBean.tournaments}" var="t" border="1">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{t.id}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Name</f:facet>
+            #{t.name}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Location</f:facet>
+            #{t.location}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Registered Players</f:facet>
+            <h:dataTable value="#{tournamentBean.getRegistrationsForTournament(t.id)}" var="reg">
+                <h:column>
+                    <h:outputLink value="players.xhtml">
+                        #{reg.player.name} #{reg.player.surname}
+                    </h:outputLink>
+                    (#{reg.status})
+                </h:column>
+            </h:dataTable>
+        </h:column>
+        <h:column>
+            <f:facet name="header">Matches</f:facet>
+            <h:outputLink value="match.xhtml">
+                View Matches
+                <f:param name="tournamentId" value="#{t.id}" />
+            </h:outputLink>
+        </h:column>
+        <h:column>
+            <f:facet name="header">Actions</f:facet>
+            <h:form>
+                <h:commandButton value="Delete"
+                                 action="#{tournamentBean.deleteTournament(t.id)}"
+                                 onclick="return confirm('Delete tournament?')" />
+            </h:form>
+        </h:column>
+    </h:dataTable>
+
+    <br/>
+    <h:outputLink value="players.xhtml">Go to Players</h:outputLink>
+    |
+    <h:outputLink value="match.xhtml">Go to Matches</h:outputLink>
+</h:body>
+</html>

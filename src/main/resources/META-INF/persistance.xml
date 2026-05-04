@@ -6,19 +6,13 @@
              version="2.1">
 
     <persistence-unit name="kingcardgamePU" transaction-type="JTA">
-        <provider>org.hibernate.ejb.HibernatePersistence</provider>
-        <class>com.kingcardgame.Entity.Player</class>
-        <class>com.kingcardgame.Entity.Match</class>
-        <class>com.kingcardgame.Entity.Trick</class>
-        <class>com.kingcardgame.Entity.PlayerPoints</class>
+        <jta-data-source>java:/KingCardGameDS</jta-data-source>
 
         <properties>
-            <property name="javax.persistence.jtaDataSource"
-                      value="java:jboss/datasources/KingCardGameDS"/>
-            <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+<!--            <property name="hibernate.hbm2ddl.auto" value="create"/>-->
             <property name="hibernate.show_sql" value="true"/>
-            <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>
 </persistence>

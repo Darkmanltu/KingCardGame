@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Players</title>
+</h:head>
+<h:body>
+    <h1>Players</h1>
+
+    <h3>Add Player</h3>
+    <h:form>
+        <h:outputLabel value="Name: " />
+        <h:inputText value="#{playerBean.newPlayer.name}" required="true" />
+        <br/>
+        <h:outputLabel value="Surname: " />
+        <h:inputText value="#{playerBean.newPlayer.surname}" required="true" />
+        <br/>
+        <h:outputLabel value="ELO: " />
+        <h:inputText value="#{playerBean.newPlayer.elo}" />
+        <br/>
+        <h:commandButton value="Save" action="#{playerBean.savePlayer}" />
+    </h:form>
+
+    <h3>All Players</h3>
+    <h:dataTable value="#{playerBean.players}" var="p" border="1">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{p.id}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Name</f:facet>
+            #{p.name}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Surname</f:facet>
+            #{p.surname}
+        </h:column>
+        <h:column>
+            <f:facet name="header">ELO</f:facet>
+            #{p.elo}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Tournaments</f:facet>
+            <h:dataTable value="#{playerBean.getRegistrations(p)}" var="reg">
+                <h:column>
+                    <h:outputLink value="tournaments.xhtml">
+                        #{reg.tournament.name}
+                    </h:outputLink>
+                    (#{reg.status})
+                </h:column>
+            </h:dataTable>
+        </h:column>
+        <h:column>
+            <f:facet name="header">Actions</f:facet>
+            <h:form>
+                <h:commandButton value="Delete"
+                                 action="#{playerBean.deletePlayer(p.id)}"
+                                 onclick="return confirm('Delete player?')" />
+            </h:form>
+        </h:column>
+    </h:dataTable>
+
+    <br/>
+    <h:outputLink value="tournament.xhtml">Go to Tournaments</h:outputLink>
+    |
+    <h:outputLink value="match.xhtml">Go to Matches</h:outputLink>
+</h:body>
+</html>

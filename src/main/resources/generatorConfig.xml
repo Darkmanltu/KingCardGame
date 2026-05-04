@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <context id="testDB" targetRuntime="MyBatis3Simple">
+        <jdbcConnection driverClass="org.h2.Driver"
+                        connectionURL="jdbc:h2:file:C:/h2/kingcardgame;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;AUTO_SERVER=TRUE;AUTO_SERVER_PORT=9092"
+                        userId="sa"
+                        password="sa">
+        </jdbcConnection>
+
+        <javaModelGenerator targetPackage="com.kingcardgame.MyBatis.model" targetProject="src/main/java" />
+
+        <sqlMapGenerator targetPackage="com.kingcardgame.mybatis.xml" targetProject="src/main/java" />
+        <javaClientGenerator type="XMLMAPPER" targetPackage="com.kingcardgame.mybatis.dao" targetProject="MAVEN" />
+        <table tableName="PLAYER" domainObjectName="Player"/>
+        <table tableName="MATCH_TABLE" domainObjectName="Match"/>
+        <table tableName="TOURNAMENT" domainObjectName="Tournament"/>
+        <table tableName="TRICK" domainObjectName="Trick"/>
+        <table tableName="PLAYER_POINTS" domainObjectName="PlayerPoints"/>
+    </context>
+</generatorConfiguration>
